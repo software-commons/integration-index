@@ -1,0 +1,137 @@
+[
+  {
+    "operation": "deployment-listed",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "host": "abi-a",
+      "path": "native",
+      "revision": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "deployment-listed",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "host": "abi-a",
+      "path": "emulated",
+      "revision": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "deployment-listed",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "host": "abi-a",
+      "path": "native",
+      "revision": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "deployment-listed",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "adapter": "sync-2",
+      "host": "abi-a",
+      "path": "native",
+      "revision": 6
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "deployment-listed",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "host": "abi-b",
+      "path": "native",
+      "revision": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "deployment-listed",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-3",
+      "host": "abi-a",
+      "path": "native",
+      "revision": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "deployment-listed",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "host": "abi-a",
+      "path": "native",
+      "revision": 3
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "deployment-listed",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "host": "abi-a",
+      "path": "native",
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "deployment-listed",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "host": "abi-a",
+      "path": "native",
+      "revision": 8
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

@@ -1,0 +1,207 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "integration-index-fixture-deployment-listed",
+  "edition": "0.1.0",
+  "source": "95876f5a27baccbc0c0c02cc297e37da68ab76ef64d89503862720d25340675a",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check whether the adapter support entry explicitly lists the requested deployment path, host and platform revision. An unlisted path leaves actual compatibility unresolved.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "integration-index/deployment-listed",
+    "edition": "0.1.0",
+    "fields": {
+      "adapter": "string",
+      "host": "string",
+      "paths": "strings",
+      "first": "integer",
+      "last": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "deployment-listed": {
+        "kind": "rule",
+        "explanation": "Check whether the adapter support entry explicitly lists the requested deployment path, host and platform revision. An unlisted path leaves actual compatibility unresolved.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "adapter": "string",
+          "host": "string",
+          "path": "string",
+          "revision": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "adapter"
+                },
+                {
+                  "field": "adapter"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "host"
+                },
+                {
+                  "field": "host"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "field": "paths"
+                },
+                {
+                  "input": "path"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "first"
+                },
+                {
+                  "input": "revision"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "revision"
+                },
+                {
+                  "field": "last"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/deployment-listed/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/deployment-listed/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/deployment-listed/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "adapter": {
+          "value": "sync-2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "host": {
+          "value": "abi-a",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "paths": {
+          "value": [
+            "native"
+          ],
+          "evidence": [
+            "premise"
+          ]
+        },
+        "first": {
+          "value": 4,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "last": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "adapter": {
+          "value": "sync-2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "host": {
+          "value": "abi-a",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "paths": {
+          "value": [
+            "native"
+          ],
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "first": {
+          "value": 4,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "last": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

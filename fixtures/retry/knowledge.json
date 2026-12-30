@@ -1,0 +1,150 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "integration-index-fixture-retry",
+  "edition": "0.1.0",
+  "source": "fa96801cf79d9fa9f7786329b6c4ad931993814c6e7ab37abff9a16ba1fdd1b7",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "A replay requires an unchanged key and body before the deduplication window ends.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "integration-index/retry",
+    "edition": "0.1.0",
+    "fields": {
+      "window": "integer",
+      "link": "string"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "retry": {
+        "kind": "rule",
+        "explanation": "A replay requires an unchanged key and body before the deduplication window ends.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "link": "string",
+          "sameKey": "boolean",
+          "sameBody": "boolean",
+          "age": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "link"
+                },
+                {
+                  "field": "link"
+                }
+              ]
+            },
+            {
+              "input": "sameKey"
+            },
+            {
+              "input": "sameBody"
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "age"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "age"
+                },
+                {
+                  "field": "window"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/retry/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/retry/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/retry/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "window": {
+          "value": 120,
+          "evidence": [
+            "premise"
+          ]
+        },
+        "link": {
+          "value": "post-v1",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "window": {
+          "value": 120,
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "link": {
+          "value": "post-v1",
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

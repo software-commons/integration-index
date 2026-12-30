@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "retry",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "link": "post-v1",
+      "sameKey": true,
+      "sameBody": true,
+      "age": 40
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "retry",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "link": "post-v1",
+      "sameKey": true,
+      "sameBody": true,
+      "age": 120
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "retry",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "link": "post-v1",
+      "sameKey": true,
+      "sameBody": true,
+      "age": 119
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "retry",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "link": "post-v1",
+      "sameKey": true,
+      "sameBody": true,
+      "age": 40
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

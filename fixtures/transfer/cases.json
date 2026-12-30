@@ -1,0 +1,70 @@
+[
+  {
+    "operation": "transfer",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "sender": "book-2",
+      "receiver": "ledger-3",
+      "operation": "post",
+      "permitted": true,
+      "preservesKey": true,
+      "count": 20
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "transfer",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "sender": "book-2",
+      "receiver": "ledger-3",
+      "operation": "post",
+      "permitted": true,
+      "preservesKey": false,
+      "count": 20
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "transfer",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "sender": "book-2",
+      "receiver": "ledger-3",
+      "operation": "post",
+      "permitted": true,
+      "preservesKey": true,
+      "count": 50
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "transfer",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "sender": "book-2",
+      "receiver": "ledger-3",
+      "operation": "post",
+      "permitted": true,
+      "preservesKey": true,
+      "count": 20
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

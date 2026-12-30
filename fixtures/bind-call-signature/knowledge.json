@@ -1,0 +1,237 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "integration-index-fixture-bind-call-signature",
+  "edition": "0.1.0",
+  "source": "0f47dd522f578f45c1b9dfb1938ad9d41cb79d2defdf53dfda4aaa83bed7bee1",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check the connector's two named arguments against the destination signature and detect any additional unbound required parameter in this revision window.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "integration-index/bind-call-signature",
+    "edition": "0.1.0",
+    "fields": {
+      "destination": "string",
+      "command": "string",
+      "key": "string",
+      "body": "string",
+      "since": "integer",
+      "removed": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "bind-call-signature": {
+        "kind": "rule",
+        "explanation": "Check the connector's two named arguments against the destination signature and detect any additional unbound required parameter in this revision window.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "destination": "string",
+          "command": "string",
+          "parameters": "strings",
+          "unboundRequired": "integer",
+          "revision": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "destination"
+                },
+                {
+                  "field": "destination"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "command"
+                },
+                {
+                  "field": "command"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "input": "parameters"
+                },
+                {
+                  "field": "key"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "input": "parameters"
+                },
+                {
+                  "field": "body"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "unboundRequired"
+                },
+                {
+                  "const": 0
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "since"
+                },
+                {
+                  "input": "revision"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "revision"
+                },
+                {
+                  "field": "removed"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/bind-call-signature/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/bind-call-signature/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/bind-call-signature/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "destination": {
+          "value": "ledger-3",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "command": {
+          "value": "post",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "key": {
+          "value": "order-id",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "body": {
+          "value": "entries",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "since": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "removed": {
+          "value": 6,
+          "evidence": [
+            "premise"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "destination": {
+          "value": "ledger-3",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "command": {
+          "value": "post",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "key": {
+          "value": "order-id",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "body": {
+          "value": "entries",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "since": {
+          "value": 2,
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "removed": {
+          "value": 6,
+          "evidence": [
+            "conflict"
+          ]
+        }
+      }
+    }
+  ]
+}

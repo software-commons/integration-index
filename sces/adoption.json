@@ -1,0 +1,124 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/integration-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "transfer": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision",
+        "sender",
+        "receiver",
+        "operation",
+        "limit"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "retry": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision",
+        "window",
+        "link"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "bind-call-signature": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision",
+        "command",
+        "key",
+        "body",
+        "since",
+        "removed"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "deployment-listed": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision",
+        "host",
+        "paths",
+        "first",
+        "last"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "adapter-mode-enabled": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision",
+        "engine",
+        "host",
+        "mode",
+        "module",
+        "minimum-build"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "integration-index-fixture-adapter-mode-enabled",
+  "edition": "0.1.0",
+  "source": "2dc7e21a13d72a9987474c4fd72c72e826add17bb6085760264f3551e94aa7d1",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require the adapter's execution mode and module to be enabled on a matching host and runtime build. Installed but disabled modes cannot satisfy this path.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "integration-index/adapter-mode-enabled",
+    "edition": "0.1.0",
+    "fields": {
+      "adapter": "string",
+      "engine": "string",
+      "host": "string",
+      "mode": "string",
+      "module": "string",
+      "minimumBuild": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "adapter-mode-enabled": {
+        "kind": "rule",
+        "explanation": "Require the adapter's execution mode and module to be enabled on a matching host and runtime build. Installed but disabled modes cannot satisfy this path.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "adapter": "string",
+          "engine": "string",
+          "host": "string",
+          "enabled": "strings",
+          "modules": "strings",
+          "build": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "adapter"
+                },
+                {
+                  "field": "adapter"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "engine"
+                },
+                {
+                  "field": "engine"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "host"
+                },
+                {
+                  "field": "host"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "input": "enabled"
+                },
+                {
+                  "field": "mode"
+                }
+              ]
+            },
+            {
+              "contains": [
+                {
+                  "input": "modules"
+                },
+                {
+                  "field": "module"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "minimumBuild"
+                },
+                {
+                  "input": "build"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/adapter-mode-enabled/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/adapter-mode-enabled/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/adapter-mode-enabled/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "adapter": {
+          "value": "sync-2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "engine": {
+          "value": "vm-4",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "host": {
+          "value": "abi-a",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "mode": {
+          "value": "jit",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "module": {
+          "value": "stream",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minimumBuild": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "adapter": {
+          "value": "sync-2",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "engine": {
+          "value": "vm-4",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "host": {
+          "value": "abi-a",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "mode": {
+          "value": "jit",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "module": {
+          "value": "stream",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "minimumBuild": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}
