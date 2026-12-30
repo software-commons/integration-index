@@ -4,7 +4,7 @@ Integration Index is intended to determine whether products can run together and
 
 ## Development status
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for transfer, retry. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for transfer, retry, bind-call-signature, deployment-listed, adapter-mode-enabled. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Purpose
 

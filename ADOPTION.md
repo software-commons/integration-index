@@ -19,6 +19,9 @@ Reverse the endpoints, lose an identifier, revoke permission and retry after par
 
 - [transfer](fixtures/transfer/knowledge.json) — Match ordered endpoint releases and the operation, permission and identifier guarantee before accepting a batch. The conflict case disputes `sender`.
 - [retry](fixtures/retry/knowledge.json) — A replay requires an unchanged key and body before the deduplication window ends. The conflict case disputes `window`.
+- [bind-call-signature](fixtures/bind-call-signature/knowledge.json) — Check the connector's two named arguments against the destination signature and detect any additional unbound required parameter in this revision window. The conflict case disputes `removed`.
+- [deployment-listed](fixtures/deployment-listed/knowledge.json) — Check whether the adapter support entry explicitly lists the requested deployment path, host and platform revision. An unlisted path leaves actual compatibility unresolved. The conflict case disputes `paths`.
+- [adapter-mode-enabled](fixtures/adapter-mode-enabled/knowledge.json) — Require the adapter's execution mode and module to be enabled on a matching host and runtime build. Installed but disabled modes cannot satisfy this path. The conflict case disputes `mode`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array

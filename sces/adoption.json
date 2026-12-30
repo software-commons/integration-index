@@ -57,6 +57,68 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "bind-call-signature": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision",
+        "command",
+        "key",
+        "body",
+        "since",
+        "removed"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "deployment-listed": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision",
+        "host",
+        "paths",
+        "first",
+        "last"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "adapter-mode-enabled": {
+      "scope_dimensions": [
+        "source",
+        "destination",
+        "adapter",
+        "revision",
+        "engine",
+        "host",
+        "mode",
+        "module",
+        "minimum-build"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

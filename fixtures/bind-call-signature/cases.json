@@ -1,0 +1,238 @@
+[
+  {
+    "operation": "bind-call-signature",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 2
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 4
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "order-id"
+      ],
+      "unboundRequired": 0,
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "entries",
+        "order-id"
+      ],
+      "unboundRequired": 0,
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 1,
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 1
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 5
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "post",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-3",
+      "command": "read",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "bind-call-signature",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "destination": "ledger-2",
+      "command": "post",
+      "parameters": [
+        "order-id",
+        "entries",
+        "memo"
+      ],
+      "unboundRequired": 0,
+      "revision": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]

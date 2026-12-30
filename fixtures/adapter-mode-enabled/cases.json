@@ -1,0 +1,220 @@
+[
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "engine": "vm-4",
+      "host": "abi-a",
+      "enabled": [
+        "interpreter",
+        "jit"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "engine": "vm-4",
+      "host": "abi-a",
+      "enabled": [
+        "interpreter"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "engine": "vm-4",
+      "host": "abi-a",
+      "enabled": [
+        "interpreter",
+        "jit"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 7
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "adapter": "sync-2",
+      "engine": "vm-4",
+      "host": "abi-a",
+      "enabled": [
+        "interpreter",
+        "jit"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 9
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-1",
+      "engine": "vm-4",
+      "host": "abi-a",
+      "enabled": [
+        "interpreter",
+        "jit"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "engine": "vm-3",
+      "host": "abi-a",
+      "enabled": [
+        "interpreter",
+        "jit"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "engine": "vm-4",
+      "host": "abi-b",
+      "enabled": [
+        "interpreter",
+        "jit"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "engine": "vm-4",
+      "host": "abi-a",
+      "enabled": [
+        "interpreter",
+        "jit"
+      ],
+      "modules": [
+        "core"
+      ],
+      "build": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "engine": "vm-4",
+      "host": "abi-a",
+      "enabled": [
+        "interpreter",
+        "jit"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "adapter-mode-enabled",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "adapter": "sync-2",
+      "engine": "vm-4",
+      "host": "abi-a",
+      "enabled": [
+        "jit"
+      ],
+      "modules": [
+        "stream"
+      ],
+      "build": 9
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]
