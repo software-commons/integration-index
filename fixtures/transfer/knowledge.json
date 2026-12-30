@@ -1,0 +1,198 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "integration-index-fixture-transfer",
+  "edition": "0.1.0",
+  "source": "ecd93e41df8be8596a489a41bcc12262ebeba8d44aec4fa0995a8296388ca450",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Match ordered endpoint releases and the operation, permission and identifier guarantee before accepting a batch.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "integration-index/transfer",
+    "edition": "0.1.0",
+    "fields": {
+      "sender": "string",
+      "receiver": "string",
+      "operation": "string",
+      "limit": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "transfer": {
+        "kind": "rule",
+        "explanation": "Match ordered endpoint releases and the operation, permission and identifier guarantee before accepting a batch.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "sender": "string",
+          "receiver": "string",
+          "operation": "string",
+          "permitted": "boolean",
+          "preservesKey": "boolean",
+          "count": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "sender"
+                },
+                {
+                  "field": "sender"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "receiver"
+                },
+                {
+                  "field": "receiver"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "operation"
+                },
+                {
+                  "field": "operation"
+                }
+              ]
+            },
+            {
+              "input": "permitted"
+            },
+            {
+              "input": "preservesKey"
+            },
+            {
+              "lte": [
+                {
+                  "const": 1
+                },
+                {
+                  "input": "count"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "count"
+                },
+                {
+                  "field": "limit"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/transfer/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/transfer/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/transfer/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "sender": {
+          "value": "book-2",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "receiver": {
+          "value": "ledger-3",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "operation": {
+          "value": "post",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "limit": {
+          "value": 50,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "sender": {
+          "value": "book-2",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "receiver": {
+          "value": "ledger-3",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "operation": {
+          "value": "post",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "limit": {
+          "value": 50,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}
