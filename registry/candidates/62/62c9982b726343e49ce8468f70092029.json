@@ -1,0 +1,43 @@
+{
+  "claims": {
+    "headers": {
+      "id": "spark-kafka-4-0-0-read-headers",
+      "revision": 1,
+      "sha256": "dc8501152dd2fa1f0abd8e0377728755c58c67834b0d5fd53d43a1d139c005a4"
+    },
+    "key": {
+      "id": "spark-kafka-4-0-0-read-key",
+      "revision": 1,
+      "sha256": "ef321407b7c7198551beb8214431ebb811871b44b1ef199e6bf693043484011a"
+    },
+    "position": {
+      "id": "spark-kafka-4-0-0-read-position",
+      "revision": 1,
+      "sha256": "7caa609ac61798de7da23b6127d488a93750a8bf21546d630d3a29b6a1c2184f"
+    },
+    "subscription": {
+      "id": "spark-kafka-4-0-0-read-subscription",
+      "revision": 1,
+      "sha256": "4d92ef3fd4d36f4d2b1eac127a5d7157810a0b24975139b92c59fc5c61a94c06"
+    },
+    "value": {
+      "id": "spark-kafka-4-0-0-read-value",
+      "revision": 1,
+      "sha256": "9e9e9205da786103e93a1cb0687ea80b1b793316e396336b837ce5188e8e48a5"
+    }
+  },
+  "id": "62c9982b726343e49ce8468f70092029",
+  "scope": {
+    "adapter": "spark-sql-kafka-0-10",
+    "artifact": "org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.0",
+    "commit": "fa33ea000a0bda9e5a3fa1af98e8e85b8cc5e4d4",
+    "destination": "Spark-DataFrame",
+    "direction": "read",
+    "interface": "readStream",
+    "mode": "structured-streaming",
+    "revision": "4.0.0",
+    "source": "Kafka"
+  },
+  "status": "provisional",
+  "study": "II-DIRECTION-01"
+}

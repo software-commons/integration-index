@@ -1,0 +1,47 @@
+{
+  "access": "The tagged files were available to both executions. The initial 3.5.0 website check returned a redirect. The short root guide in 4.0.0 points to streaming.",
+  "admitted": 0,
+  "assessment": "research/direction-review.md",
+  "base": "8de8e3ac1b9dc490c4c41ff8887c1a8b1d8f7d5e",
+  "brief": "research/direction-brief.md",
+  "candidate_status": {
+    "provisional": 4
+  },
+  "cutoff": "2026-12-31T14:16:52Z",
+  "depth": {
+    "claim_revisions": 22,
+    "dependency_revisions": 44,
+    "editions": 2,
+    "independent_readings": 22,
+    "read_questions_per_edition": 5,
+    "source_revisions": 4,
+    "write_questions_per_edition": 6
+  },
+  "evidence_dispositions": 0,
+  "findings": "research/direction-findings.md",
+  "investigation": {
+    "examined": 4,
+    "planned": 4,
+    "registered": 4
+  },
+  "leads": [
+    "7a3882855bbb4a95a29e602163bf5bd0",
+    "7d90362a52804aeeb230c975976e4016",
+    "62c9982b726343e49ce8468f70092029",
+    "ee925c2a26454bcfbf6d853942377cb3"
+  ],
+  "method": "Compare both directions for the selected initial releases using their documentation site defaults. Reopen both tagged guides and configurations independently and inspect contrary cases.",
+  "outside": [
+    "All other versions, adapters and deployment contexts",
+    "Runtime, protocol and peer compatibility"
+  ],
+  "population": "Apache Spark Kafka Structured Streaming documentation at 3.5.0 and 4.0.0. No claim that either direction is available in a real deployment.",
+  "predecessor": null,
+  "selected": 0,
+  "study": "II-DIRECTION-01",
+  "unresolved": [
+    "Source rights and invocation authentication for release",
+    "Header behavior, delivery and payload preservation",
+    "Endpoint versions, peer records, operational checks and independent authorities"
+  ]
+}
