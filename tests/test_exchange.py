@@ -109,7 +109,8 @@ class ExchangeTests(unittest.TestCase):
                 self.assertIs(retry["eligible"], expected if status == "unqualified" else None)
 
     def test_missing_or_changed_receipt_never_triggers_blind_write(self):
-        for sql in ("DELETE FROM receipt", "UPDATE receipt SET payload=x'00'"):
+        for sql in ("DELETE FROM receipt", "UPDATE receipt SET payload=x'00'",
+                    "DELETE FROM ledger", "UPDATE ledger SET cents=-1"):
             with closing(lab.database()) as db:
                 first = lab.send(db, lab.PAIR, lose_reply=True)
                 db.execute(sql)
@@ -117,3 +118,38 @@ class ExchangeTests(unittest.TestCase):
                 retry = lab.retry(db, first)
                 self.assertEqual(retry["status"], "unresolved")
                 self.assertEqual(retry["after"], before)
+
+    def test_retry_is_bound_to_the_interrupted_request(self):
+        for original in (lab.PAIR.replace(b"500", b"501"), lab.PAIR.replace(b"123", b"124"),
+                         lab.PAIR.replace(b"-125", b"-126"), lab.PAIR.replace(b"00123", b'"00123"')):
+            with closing(lab.database()) as db:
+                first = lab.send(db, original, interrupt=True)
+                refused = lab.retry(db, first)
+                self.assertIs(refused["inputs"]["sameBody"], False)
+                self.assertEqual(refused["status"], "withheld")
+                self.assertEqual(lab.state(db), EMPTY)
+                retried = lab.retry(db, first, body=original)
+                self.assertEqual(retried["status"], "committed")
+                self.assertTrue(retried["attempt"]["preserved"])
+                self.assertEqual(retried["attempt"]["request"], first["request"])
+
+    def test_invalid_switch_or_payload_cannot_reenable_writes(self):
+        with closing(lab.database()) as db:
+            first = lab.send(db, lab.PAIR, interrupt=True)
+            for options in ({"enabled": "false"}, {"enabled": 1}, {"enabled": None},
+                            {"key": None}, {"body": bytearray(lab.PAIR)}):
+                with self.assertRaises(TypeError):
+                    lab.retry(db, first, **options)
+                self.assertEqual(lab.state(db), EMPTY)
+            self.assertEqual(lab.retry(db, first, enabled=False)["status"], "withheld")
+            self.assertEqual(lab.state(db), EMPTY)
+
+    def test_effective_policy(self):
+        trials = lab.observe()["trials"]
+        normal = trials["first"]["retry"]["policy"]
+        changed = trials["withdrawn"]["retry"]["policy"]
+        self.assertNotEqual(normal["identity"]["sha256"], changed["identity"]["sha256"])
+        self.assertEqual(normal["operation_sha256"], changed["operation_sha256"])
+        self.assertTrue(changed["explanation"])
+        self.assertEqual(changed["trace"][0]["evidence"]["premise"]["status"], "withdrawn")
+        self.assertIsNone(changed["identity"]["approval"])

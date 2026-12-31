@@ -18,7 +18,9 @@ python -B -m tools.exchange --json
 
 Compare what the writer committed with what the sender could learn after
 an interrupted write or a lost reply. The JSON includes typed rows,
-intermediate writes, receipt digests and the runtime. A dash in the table
+intermediate writes, receipt digests, policy traces and the runtime.
+The raw input bytes in the report are for invented examples only.
+A dash in the table
 means the column does not apply. A replay decision uses the synthetic rule
 and the sender's local permission separately. A recovered receipt shows a
 previous write, with no new transfer. Keep the command, Git tree and JSON

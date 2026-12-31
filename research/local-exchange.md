@@ -46,6 +46,15 @@ database errors visible. Distinguish missing dependencies and infrastructure
 failure from a controlled refusal. A CSV error can also reflect the process
 field limit. Restrict the numeric comparison to the two stipulated identifiers.
 Neither reboot durability nor concurrent access is tested.
+Use only the original in-process observation in the same trial. Its key
+and complete input bytes bind the retry. Never load such a record from a
+caller or log private data. The lab records invented values in hexadecimal
+for exact comparison. The sender switch must be Boolean. A receipt only
+acknowledges the earlier transaction. Withhold recovery on observed state
+drift. Neither the observation nor the receipt authenticates a writer.
+The outer rule digest identifies the source file. For each replay the
+`policy` result carries its own effective document identity, trace and
+explanation, including any in-memory withdrawal.
 Preserve all failures. Test parse boundaries,
 limits, duplicate identities, type errors and withdrawn premises separately.
 

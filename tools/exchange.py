@@ -70,6 +70,9 @@ def state(db):
 
 def send(db, body, *, deny=False, interrupt=False, lose_reply=False):
     """Attempt one batch. Control switches are for local fault injection only."""
+    if type(body) is not bytes or any(type(x) is not bool for x in (deny, interrupt, lose_reply)):
+        raise TypeError("Use bytes and Boolean fault controls")
+    request = {"key": KEY, "body_hex": body.hex()}
     written = []
     denied = []
 
@@ -102,7 +105,7 @@ def send(db, body, *, deny=False, interrupt=False, lose_reply=False):
     except Rejected as exc:
         before = state(db)
         db.execute("ROLLBACK")
-        return {"status": str(exc), "before_rollback": before, "after": state(db)}
+        return {"request": request, "status": str(exc), "before_rollback": before, "after": state(db)}
     finally:
         if db.in_transaction:
             db.execute("ROLLBACK")
@@ -111,12 +114,17 @@ def send(db, body, *, deny=False, interrupt=False, lose_reply=False):
 
     after = state(db)
     expected = [[name, "text", amount, "integer"] for name, amount in written]
-    return {"status": "lost-reply" if lose_reply else "committed",
+    return {"request": request, "status": "lost-reply" if lose_reply else "committed",
             "preserved": after["rows"] == expected, "after": after}
 
 
 def retry(db, prior, *, age=0, key=KEY, body=PAIR, enabled=True, premise="premise"):
-    """Rehearse one retry of PAIR, scoped to an existing trial in a fresh database."""
+    """Use the in-process observation returned by send in this single-batch trial."""
+    if type(enabled) is not bool or type(key) is not str or type(body) is not bytes:
+        raise TypeError("Expected a Boolean sender switch, a text key and bytes")
+    original = prior["request"]
+    if original["key"] != KEY:
+        raise ValueError("Unexpected original request key")
     rule = parse(RULE.read_bytes())
     identity = "premise"
     if premise == "withdrawn":
@@ -125,19 +133,24 @@ def retry(db, prior, *, age=0, key=KEY, body=PAIR, enabled=True, premise="premis
         identity = "conflict"
     elif premise != "premise":
         raise ValueError("unrecognized premise")
-    inputs = dict(id=identity, link="post-v1", sameKey=key == KEY,
-                  sameBody=body == PAIR, age=age)
+    inputs = dict(id=identity, link="post-v1", sameKey=key == original["key"],
+                  sameBody=body.hex() == original["body_hex"], age=age)
     answer = Engine(rule).run("retry", **inputs)
     result = {"inputs": inputs, "rule_status": answer["status"], "eligible": answer["value"],
-              "request_sha256": sha256(body).hexdigest(), "enabled": enabled}
+              "request_sha256": sha256(body).hexdigest(), "enabled": enabled,
+              "policy": answer, "premise": premise}
     if answer["value"] is not True or not enabled:
         result["status"] = "withheld"
     else:
         receipt = db.execute("SELECT payload FROM receipt WHERE request = ?", (key,)).fetchone()
-        if receipt == (body,):
+        current = state(db)
+        if current != prior["after"]:
+            result["status"] = "unresolved"
+        elif receipt == (body,) and prior["status"] == "lost-reply":
             result["status"] = "receipt"
-        elif receipt is None and prior["status"] == "interrupted" and state(db) == prior["after"]:
-            result["status"] = send(db, body)["status"]
+        elif prior["status"] == "interrupted" and not current["rows"] and not current["receipts"]:
+            result["attempt"] = send(db, body)
+            result["status"] = result["attempt"]["status"]
         else:
             result["status"] = "unresolved"
     return {**result, "after": state(db)}
