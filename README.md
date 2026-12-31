@@ -6,6 +6,14 @@ Integration Index is intended to determine whether products can run together and
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for transfer, retry, bind-call-signature, deployment-listed, adapter-mode-enabled. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+## Would five passing checks establish a connection?
+
+[Inspect a proposed invoice link](tools/endpoint.md) using the local transfer
+example and optional fixtures from Software Index and Capability Index.
+Compare a reversed transfer, an expired offer and an import request for a
+receipt. The example keeps each check separate and explains which links
+remain unproved.
+
 ## Try a directed exchange
 
 Use the [adoption setup](ADOPTION.md#records-and-replay) with CPython 3.12,
