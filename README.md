@@ -6,6 +6,31 @@ Integration Index is intended to determine whether products can run together and
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for transfer, retry, bind-call-signature, deployment-listed, adapter-mode-enabled. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+## Try a directed exchange
+
+Use the [adoption setup](ADOPTION.md#records-and-replay) with CPython 3.12,
+SQLite and the pinned Commons Engine on your Python path. From this checkout run
+
+```sh
+python -B -m tools.exchange
+python -B -m tools.exchange --json
+```
+
+Compare what the writer committed with what the sender could learn after
+an interrupted write or a lost reply. The JSON includes typed rows,
+intermediate writes, receipt digests, policy traces and the runtime.
+The raw input bytes in the report are for invented examples only.
+A dash in the table
+means the column does not apply. A replay decision uses the synthetic rule
+and the sender's local permission separately. A recovered receipt shows a
+previous write, with no new transfer. Keep the command, Git tree and JSON
+together for comparison. File digests describe the local files when available.
+A missing module path gives a null digest.
+
+Read the [study design](research/local-exchange.md) before interpreting the
+results. This uses invented data and a single in-memory connection. It leaves
+reverse exchange untested and makes no support or qualification claim.
+
 ## Purpose
 
 Determine whether products can run together and exchange the required information. This domain merits independent stewardship because its identities, evidence, revisions, and maintenance cadence differ from those of its neighbors. A completed index should let a reader identify the relevant subject, distinguish its variants and conditions, trace its evidence, and understand where the answer is unknown.
