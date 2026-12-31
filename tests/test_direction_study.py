@@ -1,6 +1,7 @@
 """Replay documentary comparisons. No Spark, Kafka, peers or network."""
 import hashlib
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -12,27 +13,52 @@ def read(path):
     return json.loads((ROOT / path).read_bytes())
 
 
+def claim_path(identifier, revision):
+    if (type(revision) is not int or revision != 1
+            or not isinstance(identifier, str)
+            or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", identifier)):
+        raise ValueError("invalid study reference")
+    return ROOT / "sces/records/claim" / f"{identifier}--{revision}.json"
+
+
 def registered():
     frame = read(f"registry/coverage/snapshots/{STUDY}.json")
+    if (frame["study"] != "II-DIRECTION-01" or len(frame["leads"]) != 4
+            or len(set(frame["leads"])) != 4):
+        raise ValueError("study mismatch")
     for uid in frame["leads"]:
+        if not re.fullmatch("[0-9a-f]{32}", uid):
+            raise ValueError("invalid candidate identifier")
         candidate = read(f"registry/candidates/{uid[:2]}/{uid}.json")
-        if candidate["id"] != uid:
+        if (candidate["id"] != uid or candidate["study"] != frame["study"]
+                or candidate["status"] != "provisional"):
             raise ValueError("candidate mismatch")
         for aspect, ref in candidate["claims"].items():
-            claim = ROOT / "sces/records/claim" / (ref["id"] + "--1.json")
+            claim = claim_path(ref["id"], ref["revision"])
             raw = claim.read_bytes()
             if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
                 raise ValueError("claim mismatch")
             data = json.loads(raw)
             scope = data["scope"]
             if (data["subject"] != "lead-" + uid or data["id"] != ref["id"]
-                    or data["revision"] != 1 or data["category"] != "documented"
+                    or type(data["revision"]) is not int or data["revision"] != ref["revision"]
+                    or data["category"] != "documented"
                     or scope != dict(candidate["scope"], aspect=aspect)):
                 raise ValueError("scope mismatch")
             yield scope["revision"], scope["direction"], aspect, data
 
 
 class DirectionStudy(unittest.TestCase):
+    def test_revision_must_match_the_frozen_study(self):
+        name = "spark-kafka-3-5-0-read-key"
+        self.assertTrue(claim_path(name, 1).is_file())
+        for revision in (2, 0, -1, True, 1.0, "1", None):
+            with self.subTest(revision=revision), self.assertRaises(ValueError):
+                claim_path(name, revision)
+        for other in ("../" + name, name + "--1", "", None):
+            with self.subTest(identifier=other), self.assertRaises(ValueError):
+                claim_path(other, 1)
+
     def test_release_and_direction_are_part_of_the_question(self):
         cases = list(registered())
         self.assertEqual(len(cases), 22)
