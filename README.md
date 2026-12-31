@@ -6,6 +6,21 @@ Integration Index is intended to determine whether products can run together and
 
 The [adopted review process](ADOPTION.md) includes executable, synthetic examples for transfer, retry, bind-call-signature, deployment-listed, adapter-mode-enabled. The charter below describes intended coverage. Scientific review, qualification and distribution remain open.
 
+## Can you put a record back where it came from?
+
+A reader sees two topics. A writer has both original names and a
+configured destination. Which one wins? The [direction study](research/direction-findings.md)
+compares the field lists in two tagged Spark Kafka guides. A configured
+destination takes precedence in both. A shared column name alone
+cannot guarantee that the original topic or key survives.
+
+Read the [independent review](research/direction-review.md) and
+[coverage record](registry/coverage/current.json) for the four provisional
+directions. Run `python -B -m unittest discover -s tests -p test_direction_study.py`
+from this checkout to check the question bindings, compare the column
+lists and replay the routing example. These checks use documentation
+and invented topic names. No live exchange or peer match is asserted.
+
 ## Would five passing checks establish a connection?
 
 [Inspect a proposed invoice link](tools/endpoint.md) using the local transfer

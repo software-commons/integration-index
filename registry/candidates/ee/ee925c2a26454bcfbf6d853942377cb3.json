@@ -1,0 +1,48 @@
+{
+  "claims": {
+    "headers": {
+      "id": "spark-kafka-4-0-0-write-headers",
+      "revision": 1,
+      "sha256": "eb0cdb705a9d9b23d45e9d845f0342c07bea0569b57735aca7afa0ea84bb1ff8"
+    },
+    "key": {
+      "id": "spark-kafka-4-0-0-write-key",
+      "revision": 1,
+      "sha256": "8a9091b4abd08d0b12b8e97fba309e94a705e172ac1dcd48b73189705b0231d2"
+    },
+    "partition": {
+      "id": "spark-kafka-4-0-0-write-partition",
+      "revision": 1,
+      "sha256": "76c18cb257439c4bec3c5b1e2085b78de8071dd4cfd03824bcb6ab992ca13f5f"
+    },
+    "topic-column": {
+      "id": "spark-kafka-4-0-0-write-topic-column",
+      "revision": 1,
+      "sha256": "bba0dbd709aa300ca22d25ec1f592a6ec8488f530fd1e63698f3614eebca482b"
+    },
+    "topic-option": {
+      "id": "spark-kafka-4-0-0-write-topic-option",
+      "revision": 1,
+      "sha256": "99b7bcf3951f37ef3f3cee88845034945f737685bea17059b54ed368d3d028f5"
+    },
+    "value": {
+      "id": "spark-kafka-4-0-0-write-value",
+      "revision": 1,
+      "sha256": "02a7b8df303c5a5e41228487d48e0511a0417b370c995d095363ab2dd144e723"
+    }
+  },
+  "id": "ee925c2a26454bcfbf6d853942377cb3",
+  "scope": {
+    "adapter": "spark-sql-kafka-0-10",
+    "artifact": "org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.0",
+    "commit": "fa33ea000a0bda9e5a3fa1af98e8e85b8cc5e4d4",
+    "destination": "Kafka",
+    "direction": "write",
+    "interface": "writeStream",
+    "mode": "structured-streaming",
+    "revision": "4.0.0",
+    "source": "Spark-DataFrame"
+  },
+  "status": "provisional",
+  "study": "II-DIRECTION-01"
+}
